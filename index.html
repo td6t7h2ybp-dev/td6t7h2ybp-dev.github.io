@@ -48,7 +48,10 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 #title::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#050403d1,#0504038c 32%,transparent 58%),linear-gradient(0deg,#080706,transparent 16%),linear-gradient(180deg,#05040399,transparent 14%)}
 .tt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-46%)}
 .tt h1{font-size:clamp(50px,6.6vw,118px);line-height:1;letter-spacing:-.012em}.tt .in{font-size:clamp(21px,1.9vw,29px);line-height:1.4;max-width:23em;margin:clamp(18px,2vw,30px) 0 clamp(30px,3.2vw,48px)}
+#npc{max-width:560px}.say{font-size:clamp(20px,1.55vw,24px);line-height:1.4;min-height:2.8em;margin-bottom:18px;padding-left:18px;border-left:3px solid var(--lamp)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch>*{display:flex;align-items:center;min-height:52px;padding:6px 18px;font:inherit;font-weight:700;text-align:left;color:var(--bone);background:#0d0b09cc;border:1px solid #5b5247;cursor:pointer;transition:background .15s,color .15s}.ch .p{background:var(--bone);color:#14100c;border-color:var(--bone)}.ch>:hover{background:var(--lamp);border-color:var(--lamp);color:#14100c}
 .bt{display:flex;flex-wrap:wrap;gap:14px}.bt a{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;font-weight:700;border:1px solid var(--bone);transition:background .2s,color .2s}.bt .p{background:var(--bone);color:#14100c}.bt .p:hover{background:var(--lamp);border-color:var(--lamp)}.bt a:not(.p):hover{background:var(--bone);color:#14100c}
+@media(max-width:760px){#title{min-height:760px}.tt h1{font-size:clamp(38px,12.4vw,84px)}.tt .in{margin:10px 0 16px;font-size:18px}.say{font-size:18px;min-height:4.2em;margin-bottom:10px;padding-left:12px}.ch>*{padding:6px 12px;font-size:16px;line-height:1.2;min-height:50px}}
 @media(max-width:760px){#worlds{left:var(--pad);bottom:22px}#worlds button{flex:1;width:auto;height:46px}.tt{top:auto;bottom:96px;transform:none}#title::before{background:linear-gradient(0deg,#080706 14%,#080706b3 48%,transparent 82%),linear-gradient(180deg,#050403d9,transparent 17%)}#title img{height:66%;object-position:73% 50%}.bt a{flex:1;justify-content:center;padding:0 16px}}
 
 /* 1. The Cleaning Guy: mop the floor */
@@ -118,7 +121,8 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 <div id="worlds" role="group" aria-label="Choose the world behind him"><button aria-pressed="true" aria-label="Desert"><img src="art/w0.jpg" alt=""></button><button aria-pressed="false" aria-label="Snow"><img src="art/w1.jpg" alt=""></button><button aria-pressed="false" aria-label="Forest"><img src="art/w2.jpg" alt=""></button><button aria-pressed="false" aria-label="City"><img src="art/w3.jpg" alt=""></button></div>
 <div class="tt"><h1 class="d">Ranim Chabbah</h1>
 <p class="in">Game developer. I make games in Unity for PC and VR, and I’m open to every genre.</p>
-<div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div></section>
+<div id="npc"><p class="say" aria-live="polite">Looking for a game developer? Ranim makes games. I’ll show you around.</p>
+<div class="ch"><a class="p" href="#games">Show me the games</a><a href="#skills">What can Ranim do?</a><a href="#about">What kind of games?</a><a href="#contact">How do I get in touch?</a></div></div></div></section>
 
 <div id="games">
 <section class="cg" id="the-cleaning-guy" aria-label="The Cleaning Guy">
@@ -200,6 +204,18 @@ document.querySelectorAll('[data-i]').forEach(e=>{const[n,k]=e.dataset.i.split('
 
 /* title screen: the 3D head loads after the page, over a still picture of itself */
 addEventListener('load',()=>{const s=document.createElement('script');s.src='art/hero.js';document.body.append(s)});
+
+/* the guide: a small dialogue, like talking to a character in a game */
+{const say=document.querySelector('.say'),ch=document.querySelector('.ch'),G=f=>window.guide&&f(guide);let run=0;
+ const back=['Ask something else','start'],TALK={
+ start:['Looking for a game developer? Ranim makes games. I’ll show you around.',['Show me the games','#games'],['What can Ranim do?','can'],['What kind of games?','kind'],['How do I get in touch?','mail']],
+ can:['Gameplay code in Unity and C#. Virtual reality. 3D models in Blender and Maya. Then playtests with real players.',['See every skill','#skills'],['Open the résumé','#resume'],['Show me the games','#games'],back],
+ kind:['Any kind, on PC or in VR. Look behind me: desert, snow, forest, city. Pick a world and I’ll go there.',['Show me the games','#games'],['Take me to the snow',1],['Take me to the city',3],back],
+ mail:['Easy. Send an email, or say hello on LinkedIn.',['Write an email','mailto:ranimchabbah2@gmail.com'],['Open LinkedIn','https://www.linkedin.com/in/chabbah-ranim-a91891409/'],['Open the résumé','#resume'],back]};
+ const speak=t=>{clearInterval(run);if(calm){say.textContent=t;return}let i=0;say.setAttribute('aria-label',t);G(g=>g.talk(true));run=setInterval(()=>{i+=1;say.textContent=t.slice(0,i);if(i>=t.length){clearInterval(run);G(g=>g.talk(false))}},26)};
+ const show=(k,focus)=>{const[t,...c]=TALK[k];speak(t);ch.replaceChildren(...c.map(([n,to],i)=>{const link=typeof to=='string'&&/^(#|mailto|https)/.test(to),e=document.createElement(link?'a':'button');e.textContent=n;if(!i)e.className='p';
+  if(link){e.href=to;if(to[0]=='h'){e.target='_blank';e.rel='noopener'}}else e.onclick=()=>{if(typeof to=='number'){G(g=>g.world(to));speak(to==1?'Cold out here. Good place for a survival game.':'City lights. Good place for a detective story.')}else{show(to,true);if(to=='kind')G(g=>g.tour())}};return e}));if(focus)ch.firstElementChild.focus({preventScroll:true})};
+ show('start');addEventListener('guide',()=>show('start'),{once:true})}
 
 /* The Cleaning Guy: mop the grime off the tile */
 {const c=$('mop'),g=c.getContext('2d',{willReadFrequently:true}),box=$('floor'),W=c.width=1280,H=c.height=720,im=new Image;let last=null,n=0,done=false;
