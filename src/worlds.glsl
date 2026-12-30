@@ -1,3 +1,4 @@
+precision highp float;
 varying vec2 v;uniform vec2 c,par;uniform float asp,tm,wa,wb,mixr;
 float h1(float n){float p=fract(n*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -19,7 +20,7 @@ vec3 world(int w,vec2 u){vec2 p=vec2((u.x-c.x)*asp,u.y);
  else{top=vec3(.070,.045,.062);hor=vec3(.62,.27,.17);sun=vec3(1.,.62,.36);near=vec3(.026,.017,.020);sy=.50;}
  float y=clamp((p.y-.22)/.78,0.,1.);vec3 k=mix(hor,top,pow(y,.62));
  float cl=fb(vec2(p.x*1.1+tm*.012+par.x*.05,p.y*4.2)+float(w)*9.);k=mix(k,mix(k,hor,.75),smoothstep(.50,.82,cl)*(1.-y*.5)*.6);
- vec2 sp=p-vec2(.40,sy)+par*.015;float d=length(sp);k+=sun*exp(-d*4.6)*.42;k=mix(k,sun,smoothstep(.108,.103,d)*(w==2?.35:.92));
+ vec2 sp=p-vec2(0.,sy)+par*.015;float d=length(sp);k+=sun*exp(-d*4.6)*.42;k=mix(k,sun,smoothstep(.108,.103,d)*(w==2?.35:.92));
  if(w==1||w==3){vec2 g=floor(u*vec2(asp,1.)*90.);float st=step(.988,h(g));vec2 f=fract(u*vec2(asp,1.)*90.)-.5;k+=st*smoothstep(.28,.0,length(f))*(.5+.5*sin(tm*1.5+h(g+3.)*40.))*y*.8;}
  for(int i=0;i<4;i++){float l=float(i),x=p.x+par.x*(.02+l*.035)+tm*(.0025+l*.002);
   float b=.40-l*.105+par.y*(.006+l*.010),r=b+ridge(w,x,l);float a=smoothstep(r+.0015,r-.0015,p.y);
@@ -40,9 +41,9 @@ vec3 world(int w,vec2 u){vec2 p=vec2((u.x-c.x)*asp,u.y);
   float rad=w==3?.022:w==2?.045:.03+.035*h(id+9.);float pt=smoothstep(rad,rad*(w==1?.35:.1),length((f-o)*(w==3?vec2(1.,.09):vec2(1.))));
   if(w==2)pt+=smoothstep(.26,0.,length(f-o))*.22;
   float al=w==0?.42*step(.35,r):w==1?.75*step(.30,r):w==2?step(.62,r)*(.5+.5*sin(tm*(.8+r)+r*60.)):.20*step(.35,r);
-  vec3 pc=w==0?vec3(1.,.82,.55):w==1?vec3(.90,.95,1.):w==2?vec3(.98,.86,.42):vec3(.85,.78,.78);k+=pc*pt*al*(1.-l*.16);}
+  vec3 pc=w==0?vec3(1.,.82,.55):w==1?vec3(.90,.95,1.):w==2?vec3(.98,.86,.42):vec3(.85,.78,.78);k+=pc*pt*al*(1.-l*.16)*.6;}
  return k;}
 void main(){vec3 k=world(int(wa+.5),v);
- if(mixr>0.){float e=fb(v*vec2(asp,1.)*3.2)*.55+(1.-v.x)*.45;float m=smoothstep(e-.03,e+.03,mixr*1.12-.05);if(m>0.)k=mix(k,world(int(wb+.5),v),m);k+=vec3(1.,.68,.34)*smoothstep(.05,0.,abs(mixr*1.12-.05-e))*.35;}
- k*=1.18;vec2 d=(v-.5);k*=1.-dot(d,d)*.75;
+ if(mixr>0.){float e=fb(v*vec2(asp,1.)*3.2)*.55+(1.-v.x)*0.;float m=mixr;if(m>0.)k=mix(k,world(int(wb+.5),v),m);}
+ k*=1.12;vec2 d=(v-.5);k*=1.-dot(d,d)*.75;
  gl_FragColor=vec4(k+(h(gl_FragCoord.xy+fract(tm))-.5)*.028,1.);}
