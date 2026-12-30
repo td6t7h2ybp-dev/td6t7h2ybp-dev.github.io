@@ -41,13 +41,11 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 @media(max-width:760px){#hd{gap:20px}#hd .ln{gap:18px;font-size:17px}#hd .opt{display:none}#hd .n{font-size:18px}}
 
 /* title screen */
-#title{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);background:var(--black)}
-.cov{position:relative;display:flex;align-items:flex-end;padding:104px 40px clamp(44px,8vh,84px) var(--pad);overflow:hidden}.cov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080706d9,transparent 16%),linear-gradient(0deg,#080706f2 4%,#080706a6 42%,#08070626 78%)}
-.tt{position:relative;z-index:1}.tt h1{font-size:clamp(44px,5.2vw,92px);line-height:1.02;letter-spacing:-.012em}.tt .ro{margin-top:14px;font-size:clamp(24px,1.9vw,30px);line-height:1.3;color:var(--lamp)}.tt .in{margin:14px 0 30px;max-width:27em;font-size:clamp(19px,1.4vw,22px);line-height:1.5}
-.pz{display:flex;flex-direction:column;justify-content:center;padding:104px var(--pad) 48px clamp(28px,3.6vw,64px);background:var(--coal)}.pz h2{font-size:clamp(28px,2.3vw,38px);line-height:1.15}.pz p{margin:8px 0 20px;font-size:19px;line-height:1.45;color:#cfc5b4}
-#pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;aspect-ratio:16/9;background:#000}#pg button{padding:0;border:0;min-width:0;background-size:300% 300%;cursor:pointer}#pg button:hover{filter:brightness(1.18)}#pg button:focus-visible{outline:3px solid var(--bone);outline-offset:-3px}#pg .on{outline:4px solid var(--lamp);outline-offset:-4px}#pg.ok{gap:0}#pg.ok button{cursor:default;filter:none}
-.pa{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;min-height:54px}.pa a,.pa button{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:inherit;font-weight:700;border:1px solid #6a6054;background:none;color:var(--bone);cursor:pointer}.pa a{background:var(--bone);border-color:var(--bone);color:#14100c}.pa a:hover,.pa button:hover{background:var(--lamp);border-color:var(--lamp);color:#14100c}.pa [hidden]{display:none}
-@media(max-width:860px){#title{grid-template-columns:minmax(0,1fr);min-height:0}.cov{min-height:74vh;min-height:74svh;padding:104px var(--pad) 40px}.pz{padding:40px var(--pad) 56px}}@media(max-width:560px){#title .bt a{flex:1;justify-content:center;padding:0 14px;white-space:nowrap}}
+#title{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(40px,6vw,110px);align-items:center;padding:104px var(--pad) 64px;background:var(--black)}
+.tt h1{font-size:clamp(46px,5.5vw,96px);line-height:1.02;letter-spacing:-.012em}.tt .ro{margin-top:16px;font-size:clamp(24px,2vw,32px);line-height:1.3;color:var(--lamp)}.tt .in{margin:18px 0 34px;max-width:27em;font-size:clamp(19px,1.45vw,23px);line-height:1.5}
+.lib a{display:grid;grid-template-columns:184px 1fr auto;gap:22px;align-items:center;padding:12px;background:var(--coal);transition:background .15s}.lib a+a{margin-top:8px}.lib a:hover{background:#241f1a}.lib img{width:184px;aspect-ratio:16/9;height:auto;object-fit:cover;display:block}
+.lib b{display:block;font-size:21px;line-height:1.25;color:var(--bone)}.lib span{display:block;font-size:17px;line-height:1.4;color:var(--ash)}.lib .pl{padding-right:14px;color:#cfc5b4;white-space:nowrap}
+@media(max-width:1000px){#title{grid-template-columns:minmax(0,1fr);align-content:center;gap:44px}}@media(max-width:560px){#title{padding-top:96px}.lib a{grid-template-columns:116px 1fr;gap:14px;padding:8px}.lib img{width:116px}.lib b{font-size:18px}.lib span{font-size:15px}.lib .pl{display:none}#title .bt a{white-space:nowrap;flex:1;justify-content:center;padding:0 14px}}
 .bt{display:flex;flex-wrap:wrap;gap:14px}.bt a{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;font-weight:700;border:1px solid var(--bone);transition:background .2s,color .2s}.bt .p{background:var(--bone);color:#14100c}.bt .p:hover{background:var(--lamp);border-color:var(--lamp)}.bt a:not(.p):hover{background:var(--bone);color:#14100c}
 
 /* 1. The Cleaning Guy: mop the floor */
@@ -115,13 +113,14 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 
 <main id="home">
 <section id="title">
-<div class="cov"><img src="art/cg-baths.jpg" alt="The flooded municipal baths from The Cleaning Guy">
 <div class="tt"><h1 class="d">Ranim Chabbah</h1><p class="ro">Game developer</p>
 <p class="in">I design, code and model games in Unity and C#, for PC and VR, in any genre. Third-year student at ISAMM, Tunisia.</p>
-<div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div></div>
-<div class="pz"><h2 class="d" id="pt">Which game is this?</h2><p id="pd" aria-live="polite">Put the cover back together. Pick two pieces to swap them.</p>
-<div id="pg" role="group" aria-label="Cover puzzle"></div>
-<div class="pa"><a id="po" href="#project-1" hidden>Open this game</a><button id="pn">Another cover</button><button id="ps">Solve it for me</button></div></div></section>
+<div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div>
+<nav class="lib" aria-label="My games">
+<a href="#project-1"><img src="cleaning-guy/cover.jpg" alt=""><div><b>The Cleaning Guy</b><span>First-person story game, in development</span></div><span class="pl">PC</span></a>
+<a href="#project-2"><img src="project-2/cover.jpg" alt=""><div><b>Go Investigator</b><span>VR detective game, solo project</span></div><span class="pl">Meta Quest</span></a>
+<a href="#project-3"><img src="project-3/cover.jpg" alt=""><div><b>Theft</b><span>3D heist game</span></div><span class="pl">PC</span></a>
+<a href="#project-4"><img src="project-4/cover.jpg" alt=""><div><b>The Last Patient</b><span>Horror escape game</span></div><span class="pl">VR</span></a></nav></section>
 
 <div id="games">
 <section class="cg" id="the-cleaning-guy" aria-label="The Cleaning Guy">
@@ -178,7 +177,7 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 <main id="case" class="gp" hidden></main>
 <main id="cvv" class="rs" hidden><div class="cvt"><a class="bk" href="#title">Back to the site</a><a class="dl" href="Ranim-Chabbah-Resume.pdf" download>Download PDF</a></div><article class="cv">
 <header><h1>Ranim Chabbah</h1><p class="ro">Game Developer</p>
-<p class="ct"><a href="mailto:ranimchabbah2@gmail.com">ranimchabbah2@gmail.com</a><a href="https://td6t7h2ybp-dev.github.io">td6t7h2ybp-dev.github.io</a><a href="https://www.linkedin.com/in/chabbah-ranim-a91891409/">linkedin.com/in/chabbah-ranim-a91891409</a><span>Tunis, Tunisia</span></p></header>
+<p class="ct"><a href="mailto:ranimchabbah2@gmail.com">ranimchabbah2@gmail.com</a><a href="https://td6t7h2ybp-dev.github.io">Portfolio website</a><a href="https://www.linkedin.com/in/chabbah-ranim-a91891409/">linkedin.com/in/chabbah-ranim-a91891409</a><span>Tunis, Tunisia</span></p></header>
 <h2>Profile</h2><p>Third-year game development student at ISAMM. Builds games in Unity and C# for PC and VR, across gameplay code, AI, 3D modelling, level design and cutscenes. Works alone and in agile teams, and is open to every genre.</p>
 <h2>Skills</h2><div class="g4"><p><b>Programming</b>C#, object-oriented programming, 3D maths, physics, optimisation</p><p><b>Engine and VR</b>Unity, URP, VR interaction, Meta Quest</p><p><b>Game AI</b>Behavior trees (Behavior Designer), Convai characters</p><p><b>Art and workflow</b>Blender, Autodesk Maya, Mixamo, GitHub, Agile / Scrum</p></div>
 <h2>Projects</h2>
@@ -210,14 +209,6 @@ const P=[{title:'The Cleaning Guy',genre:'First-person story game',scene:'art/cg
  mine(2,'art/gi-room.jpg'),mine(3,'art/th-hall.jpg'),mine(4,'art/lp-corridor.jpg')];
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-i]').forEach(e=>{const[n,k]=e.dataset.i.split('.'),v=INFO[n]&&String(INFO[n][k]||'').trim();if(v)e.textContent=v});
-
-/* first page: put a game cover back together by swapping pieces */
-{const G=[[1,'The Cleaning Guy','A first-person story game for PC, in development.'],[2,'Go Investigator','A VR detective game for Meta Quest.'],[3,'Theft','A 3D heist game for PC.'],[4,'The Last Patient','A VR horror escape game.']],g=$('pg');let k=0,o=[],sel=-1,mv=0;
- const done=()=>o.every((v,i)=>v==i),paint=()=>{const ok=done();g.classList.toggle('ok',ok);[...g.children].forEach((b,i)=>{b.style.backgroundImage=`url(${G[k][0]==1?'cleaning-guy':'project-'+G[k][0]}/cover.jpg)`;b.style.backgroundPosition=`${o[i]%3*50}% ${(o[i]/3|0)*50}%`;b.classList.toggle('on',i==sel);b.disabled=ok;b.setAttribute('aria-label',`Place ${i+1}, holding piece ${o[i]+1}`);b.setAttribute('aria-pressed',i==sel)});$('po').hidden=!ok;$('ps').hidden=ok},
- end=()=>{sel=-1;paint();$('pt').textContent=G[k][1];$('pd').textContent=G[k][2]+(mv?` Solved in ${mv} ${mv==1?'swap':'swaps'}.`:'');$('po').href='#project-'+G[k][0]},
- mix=()=>{o=[0,1,2,3,4,5,6,7,8];do for(let i=8;i;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}while(o.filter((v,i)=>v==i).length>1);sel=-1;mv=0;$('pt').textContent='Which game is this?';$('pd').textContent='Put the cover back together. Pick two pieces to swap them.';paint()};
- for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{if(sel<0)sel=i;else if(sel==i)sel=-1;else{[o[i],o[sel]]=[o[sel],o[i]];sel=-1;mv++;if(done())return end()}paint()};g.append(b)}
- $('pn').onclick=()=>{k=(k+1)%G.length;mix()};$('ps').onclick=()=>{o.sort((a,b)=>a-b);mv=0;end()};mix()}
 
 /* The Cleaning Guy: mop the grime off the tile */
 {const c=$('mop'),g=c.getContext('2d',{willReadFrequently:true}),box=$('floor'),W=c.width=1280,H=c.height=720,im=new Image;let last=null,n=0,done=false;
