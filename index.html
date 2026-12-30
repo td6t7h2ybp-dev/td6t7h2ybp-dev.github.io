@@ -41,13 +41,13 @@ header{position:fixed;z-index:20;inset:0 0 auto;border-bottom:1px solid transpar
 header .w{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}.logo b{display:block;font:400 25px/1.1 var(--big);text-transform:uppercase}.logo span{font:11px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
 nav.m{display:flex;gap:32px}nav.m a{color:var(--mut);font-size:16px;padding:10px 0}nav.m small{font:12px var(--mono);margin-right:7px;color:var(--dim)}nav.m a:hover,nav.m a.on{color:var(--ink)}nav.m a.on small{color:var(--accent)}
 header .r{display:flex;justify-content:flex-end;gap:10px}header .btn{min-height:44px;padding:0 20px;font-size:15px}#mb{display:none;width:46px;height:46px;border:1px solid #544750;border-radius:50%;font-size:19px}
-@media(max-width:960px){header .w{grid-template-columns:1fr auto}#mb{display:block}nav.m{display:none;position:absolute;top:72px;inset-inline:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px 20px}nav.m.open{display:flex}nav.m a{font-size:21px;padding:13px 0}}
+@media(max-width:960px){header .w{grid-template-columns:1fr auto}#mb{display:block}nav.m{display:none;position:absolute;top:72px;inset-inline:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 20px 20px}nav.m.open{display:flex}nav.m a{font-size:21px;padding:13px 0}}@media(max-width:560px){header .li{display:none}}
 </style>
 <div id="bar"></div>
 <header id="hd"><div class="w">
 <a class="logo" href="#top" aria-label="Ranim Chabbah, home"><b>Ranim Chabbah</b><span>Game developer</span></a>
 <nav class="m" id="nav" aria-label="Primary"><a href="#work"><small>01</small>Work</a><a href="#experience"><small>02</small>Experience</a><a href="#about"><small>03</small>About</a><a href="#contact"><small>04</small>Contact</a></nav>
-<div class="r"><a class="btn f" href="#resume">Résumé <i>↗</i></a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div>
+<div class="r"><a class="btn li" href="https://www.linkedin.com/in/chabbah-ranim-a91891409/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a><a class="btn f" href="#resume">Résumé <i>↗</i></a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div>
 </div></header>
 
 <main id="home">
@@ -58,7 +58,7 @@ header .r{display:flex;justify-content:flex-end;gap:10px}header .btn{min-height:
 .hero h1{font-size:clamp(66px,10.6vw,150px);margin:26px 0 28px}.hero h1 span{display:block;animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}.hero h1 span:nth-child(2){animation-delay:.1s}.hero h1 span:nth-child(3){animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(50px)}}
 .hero p.l{font-size:20px;color:var(--mut);max-width:580px}.hero p.l b{color:var(--ink)}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .reel{background:var(--card);border:1px solid #4a3f46;border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -30px #000}.reel>div:first-child{display:flex;justify-content:space-between;padding:13px 18px;color:var(--mut)}.reel>div:first-child span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:11px}
-.stage{position:relative;aspect-ratio:4/3;background:#0c0a0c}.stage a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.stage a.on{opacity:1;visibility:visible}.stage .cv{height:100%}.stage .cap{position:absolute;inset:auto 0 0;padding:90px 22px 18px;background:linear-gradient(transparent,#0c0a0cf0)}.stage .cap b{display:block;font-size:44px}
+.stage{position:relative;aspect-ratio:16/9;background:#0c0a0c}.stage a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.stage a.on{opacity:1;visibility:visible}.stage .cv{height:100%}.stage .cap{position:absolute;inset:auto 0 0;padding:90px 22px 18px;background:linear-gradient(transparent,#0c0a0cf0)}.stage .cap b{display:block;font-size:44px}
 .dots{display:flex;gap:6px;padding:0 12px}.dots button{flex:1;height:44px;padding:0}.dots button::before{content:"";display:block;height:3px;border-radius:3px;background:#544750}.dots button.on::before{background:var(--accent)}
 .stats{display:flex;flex-wrap:wrap;gap:18px 56px;align-items:baseline;border-top:1px solid var(--line);padding:26px 0 30px;margin-top:64px;color:var(--mut)}.stats b{font:400 40px/1 var(--big);color:var(--ink);margin-right:11px}.stats>:last-child{margin-left:auto}
 .tick{background:var(--accent);color:var(--on);overflow:hidden}.tick div{display:flex;width:max-content;animation:tk 38s linear infinite}.tick:hover div{animation-play-state:paused}.tick span{font:400 32px/62px var(--big);text-transform:uppercase;padding-right:28px;white-space:nowrap}.tick span::after{content:"✦";font-size:20px;margin-left:28px;vertical-align:4px}@keyframes tk{to{transform:translateX(-50%)}}
@@ -69,7 +69,7 @@ header .r{display:flex;justify-content:flex-end;gap:10px}header .btn{min-height:
 <p class="pill mono">Final-year game development student at ISAMM</p>
 <h1 class="big" aria-label="Making worlds playable."><span>Making</span><span class="out">worlds</span><span>playable<em class="ac" style="font-style:normal">.</em></span></h1>
 <p class="l">I’m <b>Ranim Chabbah</b>, a game developer from Tunisia. I build games in Unity, model and animate what goes in them, and watch real players to find out what needs fixing.</p>
-<div class="cta"><a class="btn f" href="#work">See the work <i>→</i></a><a class="btn" href="#resume">Résumé</a></div>
+<div class="cta"><a class="btn f" href="#work">See the work <i>→</i></a><a class="btn" href="https://www.linkedin.com/in/chabbah-ranim-a91891409/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a><a class="btn" href="#resume">Résumé</a></div>
 </div>
 <div class="reel" id="reel"><div class="mono"><span>REEL</span><span id="rc">01 / 04</span></div><div class="stage" id="stage"></div><div class="dots" id="dots" role="group" aria-label="Choose project"></div></div>
 </div>
@@ -183,7 +183,7 @@ const card=(p,i)=>`<div class="pic">${cover(p)}${p.video?'<span class="tb mono">
 $('cards').innerHTML=P.map((p,i)=>`<li class="pc rv" style="--c:${p.c}">${card(p,i)}</li>`).join('');
 const T=['Unity','C#','VR','Blender','Autodesk Maya','Behavior trees','Animation','Playtesting','GitHub','Agile'];$('tick').innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
 /* reel */
-const slide=p=>`${cover(p)}<span class="cap"><span class="mono" style="color:${p.c}">Now showing</span><b class="big" style="font-weight:400">${E(p.title)}</b></span>`;
+const slide=p=>cover(p)+(p.img?'':`<span class="cap"><span class="mono" style="color:${p.c}">Now showing</span><b class="big" style="font-weight:400">${E(p.title)}</b></span>`);
 $('stage').innerHTML=P.map((p,i)=>`<a href="#project-${i+1}">${slide(p)}</a>`).join('');
 $('dots').innerHTML=P.map((p,i)=>`<button aria-label="Show ${E(p.title)}" data-i="${i}"></button>`).join('');
 let cur=0,hold=false;const show=i=>{cur=(i+P.length)%P.length;[...$('stage').children].forEach((e,k)=>e.classList.toggle('on',k===cur));[...$('dots').children].forEach((e,k)=>{e.classList.toggle('on',k===cur);e.setAttribute('aria-pressed',k===cur)});$('rc').textContent=two(cur+1)+' / '+two(P.length)};show(0);
