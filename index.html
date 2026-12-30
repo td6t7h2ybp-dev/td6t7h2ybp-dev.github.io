@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranim Chabbah, game developer</title>
-<meta name="description" content="Ranim Chabbah is a game developer from Tunisia. She builds dark, story-driven games in Unity: The Cleaning Guy, Go Investigator, Theft and The Last Patient.">
+<meta name="description" content="Ranim Chabbah is a game developer from Tunisia. She makes games in Unity for PC and VR and is open to every genre. Games: The Cleaning Guy, Go Investigator, Theft and The Last Patient.">
 <meta name="theme-color" content="#080706">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ranim Chabbah, game developer">
-<meta property="og:description" content="Dark, story-driven games built in Unity.">
+<meta property="og:description" content="Games for PC and VR, made in Unity. Open to every genre.">
 <meta property="og:url" content="https://td6t7h2ybp-dev.github.io/">
-<meta property="og:image" content="https://td6t7h2ybp-dev.github.io/art/cg-baths.jpg">
+<meta property="og:image" content="https://td6t7h2ybp-dev.github.io/art/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080706'/%3E%3Cpath d='M16 0v9' stroke='%23d2a05a' stroke-width='2'/%3E%3Cpath d='M7 17a9 9 0 0 1 18 0z' fill='%23d2a05a'/%3E%3Cpath d='M9 19h14l5 13H4z' fill='%23d2a05a' opacity='.3'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="art/title.jpg">
+<link rel="preload" as="image" href="art/hero.jpg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/marcellus.woff2" crossorigin>
 <style>
 @font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2);font-display:swap}
@@ -43,13 +43,13 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 
 /* title screen */
 #title{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
-#title video,#title canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#title canvas{pointer-events:none}
-#title::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#050403f0 4%,#050403b5 38%,transparent 72%),linear-gradient(0deg,#080706,transparent 26%),linear-gradient(180deg,#050403d0,transparent 20%)}
+#title img,#title canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:71% 50%}#title canvas{pointer-events:none}#head{opacity:0;transition:opacity .9s}#head.on{opacity:1}
+#worlds{position:absolute;z-index:3;right:var(--pad);bottom:34px;display:flex;gap:8px;visibility:hidden}#head.on~#worlds{visibility:visible}#worlds button{padding:0;width:104px;height:58px;border:2px solid transparent;background:#000;cursor:pointer;overflow:hidden}#title #worlds img{position:static;display:block;width:100%;height:100%;object-fit:cover;opacity:.62;transition:opacity .2s}#worlds button:hover img,#worlds [aria-pressed=true] img{opacity:1}#worlds [aria-pressed=true]{border-color:var(--bone)}
+#title::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#050403d1,#0504038c 32%,transparent 58%),linear-gradient(0deg,#080706,transparent 16%),linear-gradient(180deg,#05040399,transparent 14%)}
 .tt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-46%)}
-.tt h1{font-size:clamp(52px,8vw,138px);line-height:1;letter-spacing:-.012em}.tt .in{font-size:clamp(21px,1.9vw,29px);line-height:1.4;max-width:23em;margin:clamp(18px,2vw,30px) 0 clamp(30px,3.2vw,48px)}
+.tt h1{font-size:clamp(50px,6.6vw,118px);line-height:1;letter-spacing:-.012em}.tt .in{font-size:clamp(21px,1.9vw,29px);line-height:1.4;max-width:23em;margin:clamp(18px,2vw,30px) 0 clamp(30px,3.2vw,48px)}
 .bt{display:flex;flex-wrap:wrap;gap:14px}.bt a{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;font-weight:700;border:1px solid var(--bone);transition:background .2s,color .2s}.bt .p{background:var(--bone);color:#14100c}.bt .p:hover{background:var(--lamp);border-color:var(--lamp)}.bt a:not(.p):hover{background:var(--bone);color:#14100c}
-#pz{position:absolute;z-index:3;right:calc(var(--pad) - 12px);bottom:24px;width:44px;height:44px;opacity:.6;display:grid;place-items:center}#pz:hover{opacity:1}#pz::before{content:"";width:10px;height:14px;border:solid var(--bone);border-width:0 3px}#pz.off::before{width:0;height:0;border:8px solid transparent;border-left:13px solid var(--bone);border-right:0}
-@media(max-width:760px){.tt{top:auto;bottom:88px;transform:none}#title::before{background:linear-gradient(0deg,#080706 14%,#080706b3 48%,transparent 82%),linear-gradient(180deg,#050403d9,transparent 17%)}#title video{object-position:72% 50%}.bt a{flex:1;justify-content:center;padding:0 16px}}
+@media(max-width:760px){#worlds{left:var(--pad);bottom:22px}#worlds button{flex:1;width:auto;height:46px}.tt{top:auto;bottom:96px;transform:none}#title::before{background:linear-gradient(0deg,#080706 14%,#080706b3 48%,transparent 82%),linear-gradient(180deg,#050403d9,transparent 17%)}#title img{height:66%;object-position:73% 50%}.bt a{flex:1;justify-content:center;padding:0 16px}}
 
 /* 1. The Cleaning Guy: mop the floor */
 .cg{display:grid;grid-template-columns:4fr 7fr;gap:clamp(34px,5vw,90px);align-items:center;padding:clamp(90px,9vw,150px) 0 0 var(--pad)}.cg h2{font:clamp(44px,5.3vw,84px)/1 "Special Elite",monospace;color:#e2ba73}.l{font-size:clamp(21px,1.7vw,26px);line-height:1.4;margin-top:22px}.fa{color:var(--ash);margin-top:14px}
@@ -114,11 +114,11 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 
 <main id="home">
 <section id="title">
-<video id="bgv" muted loop playsinline preload="auto" poster="art/title.jpg" src="art/title.mp4" aria-hidden="true" tabindex="-1"></video><canvas id="dust" aria-hidden="true"></canvas>
+<img src="art/hero.jpg" alt=""><canvas id="head" aria-hidden="true"></canvas>
+<div id="worlds" role="group" aria-label="Choose the world behind him"><button aria-pressed="true" aria-label="Desert"><img src="art/w0.jpg" alt=""></button><button aria-pressed="false" aria-label="Snow"><img src="art/w1.jpg" alt=""></button><button aria-pressed="false" aria-label="Forest"><img src="art/w2.jpg" alt=""></button><button aria-pressed="false" aria-label="City"><img src="art/w3.jpg" alt=""></button></div>
 <div class="tt"><h1 class="d">Ranim Chabbah</h1>
-<p class="in">Game developer. I build dark, story-driven games in Unity.</p>
-<div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div>
-<button id="pz" aria-label="Pause the background film"></button></section>
+<p class="in">Game developer. I make games in Unity for PC and VR, and I’m open to every genre.</p>
+<div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div></section>
 
 <div id="games">
 <section class="cg" id="the-cleaning-guy" aria-label="The Cleaning Guy">
@@ -161,7 +161,7 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 </ul></section>
 
 <section class="ab" id="about"><div class="im" role="img" aria-label="Looking up a rusted stairwell in The Cleaning Guy"></div><div class="tx">
-<h2 class="d">About</h2><p class="l">I’m in my third year of game development at ISAMM in La Manouba, Tunisia. I like the moment a system, a model and an animation finally meet, and a player reacts to it.</p>
+<h2 class="d">About</h2><p class="l">I’m in my third year of game development at ISAMM in La Manouba, Tunisia. I like the moment a system, a model and an animation finally meet, and a player reacts to it. I want to work on all kinds of games, not just one genre.</p>
 <h3 class="d" style="margin-top:0">Education</h3><ul class="yr"><li><span>2025 – 2027</span><div><b>Bachelor’s in Game Development</b><p>ISAMM, Institut Supérieur des Arts Multimédia de la Manouba</p></div></li><li><span>2024 – 2025</span><div><b>FSB</b><p>Faculté des Sciences de Bizerte</p></div></li><li><span>2024</span><div><b>Baccalaureate in Sciences</b><p>Grand Lycée de Bizerte</p></div></li></ul>
 <h3 class="d">Experience</h3><ul class="yr"><li><span>2025 – 2026</span><div><b>VR game jam</b><p>Made an investigation game in virtual reality, entirely in French, and finished it by the deadline.</p></div></li><li><span>2025 – 2027</span><div><b>Team projects at ISAMM</b><p>Building games in agile sprints with regular reviews and playtests.</p></div></li></ul>
 <h3 class="d">Languages</h3><p class="mut">Arabic (native), French (fluent), English (good)</p>
@@ -175,7 +175,7 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 <main id="case" class="gp" hidden></main>
 <main id="cvv" class="rs" hidden><a class="bk" href="#title">Back to the site</a><article class="ppr">
 <h1 class="d">Ranim Chabbah</h1><p><b>Game developer</b><br>Tunisia. <a href="mailto:ranimchabbah2@gmail.com">ranimchabbah2@gmail.com</a>. <a href="https://www.linkedin.com/in/chabbah-ranim-a91891409/" target="_blank" rel="noopener">LinkedIn</a>. <a href="https://td6t7h2ybp-dev.github.io/">td6t7h2ybp-dev.github.io</a></p>
-<h2 class="d">Profile</h2><p>Third-year game development student at ISAMM. Builds games in Unity and C#, models and animates in Blender and Maya, and tests with real players.</p>
+<h2 class="d">Profile</h2><p>Third-year game development student at ISAMM. Builds games in Unity and C#, models and animates in Blender and Maya, and tests with real players. Open to every genre, on PC and VR.</p>
 <h2 class="d">Games</h2><ul><li><b>The Cleaning Guy</b> <span class="y">2026, in development</span><br>First-person story game for PC. Unity 6, C#, URP, Blender.</li><li><b>Go Investigator</b><br>VR detective game for Meta Quest, solo project. Unity, Convai.</li><li><b>Theft</b><br>3D heist game for PC. Unity.</li><li><b>The Last Patient</b><br>VR horror escape game. Unity.</li></ul>
 <h2 class="d">Experience</h2><ul><li><b>VR game jam</b> <span class="y">2025 – 2026</span><br>Made an investigation game in virtual reality, entirely in French, within the jam’s deadline.</li><li><b>Team projects, ISAMM</b> <span class="y">2025 – 2027</span><br>Games built in agile sprints, with playtests and fixes based on what players struggled with.</li></ul>
 <h2 class="d">Education</h2><ul><li><b>Bachelor’s in Game Development</b>, ISAMM <span class="y">2025 – 2027</span></li><li><b>FSB</b>, Faculté des Sciences de Bizerte <span class="y">2024 – 2025</span></li><li><b>Baccalaureate in Sciences</b>, Grand Lycée de Bizerte <span class="y">2024</span></li></ul>
@@ -198,12 +198,8 @@ const P=[{title:'The Cleaning Guy',genre:'First-person story game',scene:'art/cg
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('[data-i]').forEach(e=>{const[n,k]=e.dataset.i.split('.'),v=INFO[n]&&String(INFO[n][k]||'').trim();if(v)e.textContent=v});
 
-/* title screen: film from the games, with dust in the light */
-{const v=$('bgv'),b=$('pz'),c=$('dust'),g=c.getContext('2d');let on=!calm,seen=true,D=[];
- const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight;D=Array.from({length:Math.min(70,c.width/18|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:.3+Math.random(),a:Math.random()*6.28}))};
- const set=()=>{b.classList.toggle('off',!on);b.setAttribute('aria-label',(on?'Pause':'Play')+' the background film');if(on&&seen&&!$('home').hidden)v.play().catch(()=>{});else v.pause()};
- const tick=t=>{if(on&&seen&&!$('home').hidden){g.clearRect(0,0,c.width,c.height);for(const d of D){d.x+=Math.sin(t/4200+d.a)*.16*d.z+.05;d.y-=.09*d.z;if(d.y<-5){d.y=c.height+5;d.x=Math.random()*c.width}if(d.x>c.width+5)d.x=-5;g.globalAlpha=Math.min(1,d.x/c.width+.15)*.42*d.z*(.55+.45*Math.sin(t/1700+d.a*3));g.fillStyle='#e8cfa2';g.beginPath();g.arc(d.x,d.y,.55+d.z*.95,0,7);g.fill()}}requestAnimationFrame(tick)};
- b.onclick=()=>{on=!on;set()};new IntersectionObserver(e=>{seen=e[0].isIntersecting;set()}).observe($('title'));addEventListener('resize',()=>{if(c.clientWidth)size()});size();set();if(!calm)requestAnimationFrame(tick)}
+/* title screen: the 3D head loads after the page, over a still picture of itself */
+addEventListener('load',()=>{const s=document.createElement('script');s.src='art/hero.js';document.body.append(s)});
 
 /* The Cleaning Guy: mop the grime off the tile */
 {const c=$('mop'),g=c.getContext('2d',{willReadFrequently:true}),box=$('floor'),W=c.width=1280,H=c.height=720,im=new Image;let last=null,n=0,done=false;
