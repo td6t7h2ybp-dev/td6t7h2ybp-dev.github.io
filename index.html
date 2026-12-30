@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ranim Chabbah, game developer">
 <meta property="og:description" content="Games for PC and VR, made in Unity. Open to every genre.">
 <meta property="og:url" content="https://td6t7h2ybp-dev.github.io/">
-<meta property="og:image" content="https://td6t7h2ybp-dev.github.io/art/cg-baths.jpg">
+<meta property="og:image" content="https://td6t7h2ybp-dev.github.io/cleaning-guy/cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080706'/%3E%3Cpath d='M16 0v9' stroke='%23d2a05a' stroke-width='2'/%3E%3Cpath d='M7 17a9 9 0 0 1 18 0z' fill='%23d2a05a'/%3E%3Cpath d='M9 19h14l5 13H4z' fill='%23d2a05a' opacity='.3'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="fonts/marcellus.woff2" crossorigin>
 <style>
@@ -101,9 +101,11 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 @media(max-width:1060px){.st{grid-template-columns:1fr}.nf>img{display:none}}@media(max-width:760px){.ds{grid-template-columns:1fr}.th2 button{width:104px;height:58px}}
 
 /* résumé */
-.rs{padding:100px 16px 90px}.ppr{background:#e3dac8;color:#1f1a14;max-width:860px;margin:auto;padding:clamp(26px,6vw,72px)}.ppr h1{font-size:clamp(40px,7vw,62px)}.ppr h2{font-size:25px;border-bottom:1px solid #1f1a14;padding-bottom:5px;margin:30px 0 13px}.ppr li{margin-bottom:9px}.ppr a{text-decoration:underline}.ppr .y{color:#695c4a}.rs .bk{display:block;max-width:860px;margin:0 auto 8px}
-@media print{#hd,.bk,#fade,body::after{display:none!important}body{background:#fff;font-size:11.5pt}.rs{padding:0}.ppr{background:#fff;padding:0;max-width:none}.ppr h2{margin:16px 0 8px;break-after:avoid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-400-normal.woff2) format("woff2")}@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-700-normal.woff2) format("woff2")}@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-sans-400-italic.woff2) format("woff2")}
+.cv{background:#fff;color:#111;font:400 15.4px/1.36 "Source Sans 3",Arial,sans-serif}.cv *{margin:0}.cv header{text-align:center}.cv h1{font:700 33px/1.15 "Source Sans 3",Arial,sans-serif;color:#000;letter-spacing:0}.cv .ro{font-size:19px;margin-top:3px}.cv .ct{margin-top:9px;font-size:.93em;display:flex;flex-wrap:wrap;justify-content:center;row-gap:2px}.cv .ct>*+*{margin-left:10px;padding-left:10px;border-left:1px solid #555}.cv a{color:inherit;text-decoration:none}.cv h2{font:700 16.5px/1.2 "Source Sans 3",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;border:0;border-bottom:2px solid #000;padding:0 0 4px;margin:17px 0 8px;color:#000}.cv .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 22px}.cv .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px}.cv .g4 b,.cv .g3 b{display:block}.cv .e+.e{margin-top:8px}.cv .h{display:flex;justify-content:space-between;gap:24px}.cv .h>p{min-width:0}.cv .w{flex:none;text-align:right;white-space:nowrap}.cv ul{padding-left:17px;list-style:disc}.cv li{margin:0;padding:0}
+.rs{padding:100px 16px 90px}.cvt{max-width:860px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cvt .bk{margin:0;max-width:none}.dl{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--bone);color:#14100c;font-weight:700}.dl:hover{background:var(--lamp)}.rs .cv{max-width:860px;margin:auto;padding:clamp(24px,5vw,54px)}.cv a:hover{text-decoration:underline}@media(max-width:640px){.cv .g4{grid-template-columns:1fr 1fr}.cv .h{gap:14px}.cv .ct{flex-direction:column;align-items:center}.cv .ct>*+*{border:0;margin:0;padding:0}}
+@media print{@page{size:A4;margin:11mm 12mm}#hd,.cvt,#fade,body::after{display:none!important}body{background:#fff}.rs,.rs .cv{padding:0;max-width:none}}
 </style>
 </head>
 <body>
@@ -119,7 +121,7 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 <div class="bt"><a class="p" href="#games">See my games</a><a href="#resume">Résumé</a></div></div></div>
 <div class="pz"><h2 class="d" id="pt">Which game is this?</h2><p id="pd" aria-live="polite">Put the cover back together. Pick two pieces to swap them.</p>
 <div id="pg" role="group" aria-label="Cover puzzle"></div>
-<div class="pa"><a id="po" href="#project-2" hidden>Open this game</a><button id="pn">Another cover</button><button id="ps">Solve it for me</button></div></div></section>
+<div class="pa"><a id="po" href="#project-1" hidden>Open this game</a><button id="pn">Another cover</button><button id="ps">Solve it for me</button></div></div></section>
 
 <div id="games">
 <section class="cg" id="the-cleaning-guy" aria-label="The Cleaning Guy">
@@ -174,14 +176,24 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block;max-width:10
 </main>
 
 <main id="case" class="gp" hidden></main>
-<main id="cvv" class="rs" hidden><a class="bk" href="#title">Back to the site</a><article class="ppr">
-<h1 class="d">Ranim Chabbah</h1><p><b>Game developer</b><br>Tunisia. <a href="mailto:ranimchabbah2@gmail.com">ranimchabbah2@gmail.com</a>. <a href="https://www.linkedin.com/in/chabbah-ranim-a91891409/" target="_blank" rel="noopener">LinkedIn</a>. <a href="https://td6t7h2ybp-dev.github.io/">td6t7h2ybp-dev.github.io</a></p>
-<h2 class="d">Profile</h2><p>Third-year game development student at ISAMM. Builds games in Unity and C#, models and animates in Blender and Maya, and tests with real players. Open to every genre, on PC and VR.</p>
-<h2 class="d">Games</h2><ul><li><b>The Cleaning Guy</b> <span class="y">2026, in development</span><br>First-person story game for PC. Unity 6, C#, URP, Blender.</li><li><b>Go Investigator</b><br>VR detective game for Meta Quest, solo project. Unity, Convai.</li><li><b>Theft</b><br>3D heist game for PC. Unity.</li><li><b>The Last Patient</b><br>VR horror escape game. Unity.</li></ul>
-<h2 class="d">Experience</h2><ul><li><b>VR game jam</b> <span class="y">2025 – 2026</span><br>Made an investigation game in virtual reality, entirely in French, within the jam’s deadline.</li><li><b>Team projects, ISAMM</b> <span class="y">2025 – 2027</span><br>Games built in agile sprints, with playtests and fixes based on what players struggled with.</li></ul>
-<h2 class="d">Education</h2><ul><li><b>Bachelor’s in Game Development</b>, ISAMM <span class="y">2025 – 2027</span></li><li><b>FSB</b>, Faculté des Sciences de Bizerte <span class="y">2024 – 2025</span></li><li><b>Baccalaureate in Sciences</b>, Grand Lycée de Bizerte <span class="y">2024</span></li></ul>
-<h2 class="d">Skills</h2><p>Gameplay programming in C#, VR interaction, game AI and behavior trees, environments and lighting, 3D modelling and animation, level and puzzle design, cutscenes, menus and interface, playtesting.</p><p style="margin-top:8px">Unity, URP, Blender, Autodesk Maya, Mixamo, Behavior Designer, Convai, GitHub, Agile / Scrum.</p>
-<h2 class="d">Languages</h2><p>Arabic (native), French (fluent), English (fluent)</p></article></main>
+<main id="cvv" class="rs" hidden><div class="cvt"><a class="bk" href="#title">Back to the site</a><a class="dl" href="Ranim-Chabbah-Resume.pdf" download>Download PDF</a></div><article class="cv">
+<header><h1>Ranim Chabbah</h1><p class="ro">Game Developer</p>
+<p class="ct"><a href="mailto:ranimchabbah2@gmail.com">ranimchabbah2@gmail.com</a><a href="https://td6t7h2ybp-dev.github.io">td6t7h2ybp-dev.github.io</a><a href="https://www.linkedin.com/in/chabbah-ranim-a91891409/">linkedin.com/in/chabbah-ranim-a91891409</a><span>Tunis, Tunisia</span></p></header>
+<h2>Profile</h2><p>Third-year game development student at ISAMM. Builds games in Unity and C# for PC and VR, across gameplay code, AI, 3D modelling, level design and cutscenes. Works alone and in agile teams, and is open to every genre.</p>
+<h2>Skills</h2><div class="g4"><p><b>Programming</b>C#, object-oriented programming, 3D maths, physics, optimisation</p><p><b>Engine and VR</b>Unity, URP, VR interaction, Meta Quest</p><p><b>Game AI</b>Behavior trees (Behavior Designer), Convai characters</p><p><b>Art and workflow</b>Blender, Autodesk Maya, Mixamo, GitHub, Agile / Scrum</p></div>
+<h2>Projects</h2>
+<div class="e"><div class="h"><p><b><a href="https://td6t7h2ybp-dev.github.io/#project-1">The Cleaning Guy</a>,</b> <i>First-person story game for PC, in development</i></p><p class="w">2026</p></div><ul><li>Built a mopping mechanic that lifts dirt exactly where the mop touches and measures how much is left</li><li>Made the opening cinematic, with voiced dialogue, camera cuts and subtitles, and a playable gate scene</li><li>Built full menus: chapters, seven option tabs, rebindable keys and controller support</li><li>Unity 6, C#, URP, Blender</li></ul></div>
+<div class="e"><div class="h"><p><b><a href="https://td6t7h2ybp-dev.github.io/#project-2">Go Investigator</a>,</b> <i>VR detective game for Meta Quest, solo project</i></p><p class="w"></p></div><ul><li>Players search crime scenes, analyse evidence and question AI-powered suspects with their own voice (Convai)</li><li>Ends with an incoming phone call where the player names the culprit out loud</li></ul></div>
+<div class="e"><div class="h"><p><b><a href="https://td6t7h2ybp-dev.github.io/#project-3">Theft</a>,</b> <i>3D heist game for PC, Unity</i></p><p class="w"></p></div><p>Sneak through an auction house, avoid the guards and reach the main vault.</p></div>
+<div class="e"><div class="h"><p><b><a href="https://td6t7h2ybp-dev.github.io/#project-4">The Last Patient</a>,</b> <i>VR horror escape game, Unity</i></p><p class="w"></p></div><p>Search a dark hospital with a flashlight, solve a wiring puzzle and escape. Played in French.</p></div>
+<h2>Experience</h2>
+<div class="e"><div class="h"><p><b>VR Game Jam</b></p><p class="w">2025 – 2026</p></div><p>Made an investigation game in virtual reality, entirely in French, and finished it by the deadline.</p></div>
+<div class="e"><div class="h"><p><b>Team Projects,</b> <i>ISAMM</i></p><p class="w">2025 – 2027</p></div><p>Built games in agile sprints, with regular reviews, playtests and fixes based on what players struggled with.</p></div>
+<h2>Education</h2>
+<div class="e"><div class="h"><p><b>Bachelor’s in Game Development,</b> <i>ISAMM, Institut Supérieur des Arts Multimédia de la Manouba</i></p><p class="w">2025 – 2027<br>Tunisia</p></div></div>
+<div class="e"><div class="h"><p><b>FSB,</b> <i>Faculté des Sciences de Bizerte</i></p><p class="w">2024 – 2025<br>Tunisia</p></div></div>
+<div class="e"><div class="h"><p><b>Baccalaureate in Sciences,</b> <i>Grand Lycée de Bizerte</i></p><p class="w">2024<br>Tunisia</p></div></div>
+<h2>Languages</h2><div class="g3"><p><b>English</b>Fluent</p><p><b>French</b>Fluent</p><p><b>Arabic</b>Native</p></div></article></main>
 
 <script>window.INFO={};window.project=(n,o)=>{INFO[n]=o}</script>
 <script src="project-2/info.js"></script><script src="project-3/info.js"></script><script src="project-4/info.js"></script>
@@ -200,8 +212,8 @@ const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 document.querySelectorAll('[data-i]').forEach(e=>{const[n,k]=e.dataset.i.split('.'),v=INFO[n]&&String(INFO[n][k]||'').trim();if(v)e.textContent=v});
 
 /* first page: put a game cover back together by swapping pieces */
-{const G=[[2,'Go Investigator','A VR detective game for Meta Quest.'],[3,'Theft','A 3D heist game for PC.'],[4,'The Last Patient','A VR horror escape game.']],g=$('pg');let k=0,o=[],sel=-1,mv=0;
- const done=()=>o.every((v,i)=>v==i),paint=()=>{const ok=done();g.classList.toggle('ok',ok);[...g.children].forEach((b,i)=>{b.style.backgroundImage=`url(project-${G[k][0]}/cover.jpg)`;b.style.backgroundPosition=`${o[i]%3*50}% ${(o[i]/3|0)*50}%`;b.classList.toggle('on',i==sel);b.disabled=ok;b.setAttribute('aria-label',`Place ${i+1}, holding piece ${o[i]+1}`);b.setAttribute('aria-pressed',i==sel)});$('po').hidden=!ok;$('ps').hidden=ok},
+{const G=[[1,'The Cleaning Guy','A first-person story game for PC, in development.'],[2,'Go Investigator','A VR detective game for Meta Quest.'],[3,'Theft','A 3D heist game for PC.'],[4,'The Last Patient','A VR horror escape game.']],g=$('pg');let k=0,o=[],sel=-1,mv=0;
+ const done=()=>o.every((v,i)=>v==i),paint=()=>{const ok=done();g.classList.toggle('ok',ok);[...g.children].forEach((b,i)=>{b.style.backgroundImage=`url(${G[k][0]==1?'cleaning-guy':'project-'+G[k][0]}/cover.jpg)`;b.style.backgroundPosition=`${o[i]%3*50}% ${(o[i]/3|0)*50}%`;b.classList.toggle('on',i==sel);b.disabled=ok;b.setAttribute('aria-label',`Place ${i+1}, holding piece ${o[i]+1}`);b.setAttribute('aria-pressed',i==sel)});$('po').hidden=!ok;$('ps').hidden=ok},
  end=()=>{sel=-1;paint();$('pt').textContent=G[k][1];$('pd').textContent=G[k][2]+(mv?` Solved in ${mv} ${mv==1?'swap':'swaps'}.`:'');$('po').href='#project-'+G[k][0]},
  mix=()=>{o=[0,1,2,3,4,5,6,7,8];do for(let i=8;i;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}while(o.filter((v,i)=>v==i).length>1);sel=-1;mv=0;$('pt').textContent='Which game is this?';$('pd').textContent='Put the cover back together. Pick two pieces to swap them.';paint()};
  for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{if(sel<0)sel=i;else if(sel==i)sel=-1;else{[o[i],o[sel]]=[o[sel],o[i]];sel=-1;mv++;if(done())return end()}paint()};g.append(b)}
